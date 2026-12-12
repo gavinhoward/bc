@@ -3545,6 +3545,7 @@ bc_num_parse(BcNum* restrict n, const char* restrict val, BcBigDig base)
 #endif // BC_DEBUG
 
 	assert(n != NULL && val != NULL && base);
+	assert(val[0] != '\0');
 	assert(base >= BC_NUM_MIN_BASE && base <= vm->maxes[BC_PROG_GLOBALS_IBASE]);
 	assert(bc_num_strValid(val));
 

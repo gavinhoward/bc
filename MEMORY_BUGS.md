@@ -74,4 +74,7 @@ existed in.
 * In version `6.0.0` until `7.1.0` (inclusive) of `bcl`, there is a possible
   use of uninitialized data in `bcl_sqrt()` when a negative number is passed in.
 
+* In version `6.0.0` until `7.1.0` (inclusive) of `bcl`, there is a possible
+  out-of-bounds read on an empty string for parsing a number in `bcl_parse()`.
+
 [1]: https://github.com/gavinhoward/bc/issues/95

@@ -1345,13 +1345,22 @@ bcl_parse(const char* restrict val)
 	// jumps to the `err` label, it will try to free a number that was not
 	// initialized. In the best case, this leads to a crash from heap
 	// corruption, and in the worst case, undefined behavior ruins everything.
-	if (!bc_num_strValid(val))
+	//
+	// Also, an empty string should parse to a zero.
+	if (val[0] == '\0')
 	{
-		vm->err = BCL_ERROR_PARSE_INVALID_STR;
-		goto err;
+		bc_num_zero(BCL_NUM_NUM_NP(n));
 	}
+	else
+	{
+		if (!bc_num_strValid(val))
+		{
+			vm->err = BCL_ERROR_PARSE_INVALID_STR;
+			goto err;
+		}
 
-	bc_num_parse(BCL_NUM_NUM_NP(n), val, (BcBigDig) ctxt->ibase);
+		bc_num_parse(BCL_NUM_NUM_NP(n), val, (BcBigDig) ctxt->ibase);
+	}
 
 	// Set the negative.
 #if BC_ENABLE_MEMCHECK
