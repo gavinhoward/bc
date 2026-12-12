@@ -71,4 +71,7 @@ existed in.
 
   The first version without this bug is `6.2.5`.
 
+* In version `6.0.0` until `7.1.0` (inclusive) of `bcl`, there is a possible
+  use of uninitialized data in `bcl_sqrt()` when a negative number is passed in.
+
 [1]: https://github.com/gavinhoward/bc/issues/95

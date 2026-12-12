@@ -1056,6 +1056,7 @@ bcl_sqrt_helper(BclNumber a, bool destruct)
 
 	aptr = BCL_NUM(ctxt, a);
 
+	bc_num_clear(BCL_NUM_NUM_NP(b));
 	bc_num_sqrt(BCL_NUM_NUM(aptr), BCL_NUM_NUM_NP(b), ctxt->scale);
 
 err:
