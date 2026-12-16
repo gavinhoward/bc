@@ -172,13 +172,19 @@ bc_lex_num(BcLex* l, char start, bool int_only)
 		// the loop condition above ensures that.
 		if (c == '\\')
 		{
-			i += 2;
-
-			// Make sure to eat whitespace at the beginning of the line.
-			while (isspace(buf[i]) && buf[i] != '\n')
+			// Eat all newline+backslash combos, so long as they are only chars
+			// on a line, minus whitespace.
+			do
 			{
-				i += 1;
+				i += 2;
+
+				// Make sure to eat whitespace at the beginning of the line.
+				while (isspace(buf[i]) && buf[i] != '\n')
+				{
+					i += 1;
+				}
 			}
+			while (buf[i] == '\\' && buf[i + 1] == '\n');
 
 			c = buf[i];
 
