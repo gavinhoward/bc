@@ -304,7 +304,22 @@ bc_lex_token(BcLex* l)
 
 		case '.':
 		{
-			c2 = l->buf[l->i];
+			size_t i;
+
+			// Make sure we allow all backslash+newline combos, as well as
+			// whitespace.
+			for (i = 0; l->i + i + 1 < l->len && l->buf[l->i + i] == '\\' &&
+			            l->buf[l->i + i + 1] == '\n';)
+			{
+				i += 2;
+
+				while (isspace(l->buf[l->i + i]) && l->buf[l->i + i] != '\n')
+				{
+					i += 1;
+				}
+			}
+
+			c2 = l->buf[l->i + i];
 
 			// If it's alone, it's an alias for last.
 			if (BC_LEX_NUM_CHAR(c2, true, false)) bc_lex_number(l, c);
