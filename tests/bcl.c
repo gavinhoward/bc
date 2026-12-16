@@ -64,7 +64,7 @@ main(void)
 	BclError e;
 	BclContext ctxt;
 	size_t scale;
-	BclNumber n, n2, n3, n4, n5, n6, n7;
+	BclNumber n, n2, n3, n4, n5, n6, n7, n8, n9;
 	char* res;
 	unsigned char seed[BCL_SEED_SIZE];
 	BclBigDig b = 0;
@@ -385,6 +385,24 @@ main(void)
 	if (strcmp(res, "-1.01")) err(BCL_ERROR_FATAL_UNKNOWN_ERR);
 
 	free(res);
+
+	n8 = bcl_parse("");
+	err(bcl_err(n8));
+
+	res = bcl_string(n8);
+
+	if (strcmp(res, "0")) err(BCL_ERROR_FATAL_UNKNOWN_ERR);
+
+	free(res);
+
+	n8 = bcl_parse("-1");
+	err(bcl_err(n8));
+
+	n9 = bcl_sqrt(n8);
+	if (bcl_err(n9) != BCL_ERROR_MATH_NEGATIVE)
+	{
+		err(BCL_ERROR_FATAL_UNKNOWN_ERR);
+	}
 
 	bcl_ctxt_freeNums(ctxt);
 
