@@ -471,8 +471,11 @@ bcl_err(BclNumber n)
 {
 	BclContext ctxt;
 	BcVm* vm = bcl_getspecific();
+	size_t i;
 
 	BC_CHECK_CTXT_ERR(vm, ctxt);
+
+	i = n.i;
 
 	// We need to clear the top byte in memcheck mode. We can do this because
 	// the parameter is a copy.
@@ -482,7 +485,7 @@ bcl_err(BclNumber n)
 	// is an encoded error.
 	if (n.i >= ctxt->nums.len)
 	{
-		if (n.i > 0 - (size_t) BCL_ERROR_NELEMS) return (BclError) (0 - n.i);
+		if (i > 0 - (size_t) BCL_ERROR_NELEMS) return (BclError) (0 - i);
 		else return BCL_ERROR_INVALID_NUM;
 	}
 	else return BCL_ERROR_NONE;
