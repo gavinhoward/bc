@@ -325,6 +325,9 @@ bc_vm_handleError(BcErr e)
 	else if (e == BC_ERR_FATAL_ALLOC_ERR) vm->err = BCL_ERROR_FATAL_ALLOC_ERR;
 	else vm->err = BCL_ERROR_FATAL_UNKNOWN_ERR;
 
+	// Must set this for jumping.
+	vm->status = vm->err;
+
 	BC_JMP;
 }
 #else // BC_ENABLE_LIBRARY
